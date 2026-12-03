@@ -57,7 +57,7 @@ class ReportActivity:Activity() {
         label("Save files to your chosen debug folder, or share a ZIP. Nothing is submitted automatically. Metadata includes the originating app, version and device.")
         status=label("");refreshDestination()
         choose=Button(this).apply {text="Choose or change debug dump folder";setOnClickListener {
-            persistForm()
+            if(!persistForm())return@setOnClickListener
             runCatching {startActivityForResult(StorageAccess.directoryIntent(this@ReportActivity,destination,writable=true),903)}
                 .onFailure {status.text="Unable to choose folder: ${it.message}"}
         }};form.addView(choose)
@@ -66,7 +66,11 @@ class ReportActivity:Activity() {
         form.addView(Button(this).apply {text="Cancel";setOnClickListener {if(!working)finish()}})
         if(destination==null && saved==null)choose.performClick()
     }
-    private fun persistForm(){draft.saveForm(title.text.toString(),notes.text.toString(),draft.info.getString("repository"),includeLog.isChecked,includeImage.isChecked)}
+    private fun persistForm():Boolean=runCatching {
+        draft.saveForm(title.text.toString(),notes.text.toString(),draft.info.getString("repository"),includeLog.isChecked,includeImage.isChecked)
+    }.onFailure {
+        if(::status.isInitialized)status.text="Unable to save report choices: ${ReportText.redact(it.message)}"
+    }.isSuccess
     private fun refreshDestination(){status.text=if(destination==null)"Debug dump folder: not set" else "Debug dump folder: $destination"}
     override fun onActivityResult(request:Int,result:Int,data:Intent?) {
         super.onActivityResult(request,result,data)
@@ -76,8 +80,9 @@ class ReportActivity:Activity() {
         if(data.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION==0){status.text="Folder did not grant write access";return}
         destination=tree
         val retained=runCatching {StorageAccess.persist(this,data)}.getOrDefault(false)
-        Destinations.set(this,if(retained)tree.toString() else null)
+        val remembered=runCatching {Destinations.set(this,if(retained)tree.toString() else null)}
         refreshDestination()
+        if(remembered.isFailure)status.append("\nCould not remember this directory; it is available for this report only.")
         if(!retained)status.append("\nAccess lasts for this session; choose again next time.")
     }
     private fun setWorking(value:Boolean){working=value;save.isEnabled=!value;choose.isEnabled=!value;share.isEnabled=!value}
@@ -94,7 +99,8 @@ class ReportActivity:Activity() {
     }
     private fun export() {
         val tree=destination ?: run {choose.performClick();return}
-        persistForm();setWorking(true);status.text="Saving debug information…"
+        if(!persistForm())return
+        setWorking(true);status.text="Saving debug information…"
         val prefix="${draft.info.getString("label").replace(Regex("[^A-Za-z0-9_-]"),"_")}-debug-${System.currentTimeMillis()}-${draft.id.take(8)}"
         Backend.executor.execute {
             var completed=0
@@ -113,7 +119,8 @@ class ReportActivity:Activity() {
         }
     }
     private fun shareReport() {
-        persistForm();setWorking(true)
+        if(!persistForm())return
+        setWorking(true)
         Backend.executor.execute {
             val result=runCatching {
                 val file=File(draft.directory,"report.zip")
