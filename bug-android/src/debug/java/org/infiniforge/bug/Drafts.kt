@@ -17,7 +17,11 @@ internal class Draft(val directory:File) {
     val screenshot get()=File(directory,"screenshot.png")
     fun saveForm(title:String,notes:String,repository:String,log:Boolean,image:Boolean) {
         val json=info.put("title",title).put("notes",notes).put("repository",repository).put("includeLog",log).put("includeImage",image)
-        File(directory,"draft.json").writeText(json.toString())
+        val temporary=File.createTempFile("form-",".tmp",directory)
+        try {
+            temporary.writeText(json.toString())
+            check(temporary.renameTo(File(directory,"draft.json"))){"Unable to save report draft"}
+        } finally {temporary.delete()}
     }
     companion object {
         fun open(context:Context,id:String):Draft {

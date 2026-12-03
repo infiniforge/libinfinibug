@@ -47,3 +47,10 @@ Tap the supplied bug button to prepare debug information. With no configured
 directory the directory chooser opens directly. Long-press the button to set or
 change the directory without creating a report. The composer retains optional
 notes and attachment choices before saving. No login prompt is involved.
+
+Document-backed destinations from the former Folder debug actions are reused
+when present. Backend-specific legacy IDs remain with their owning logger;
+InfiniSelect obtains a document grant for the new exporter. Hosts implementing
+DebugExportObserver receive onDebugExportFinished after directory writes,
+including partial failures, so they can refresh an affected listing. This callback
+is best-effort while the originating Activity remains alive.

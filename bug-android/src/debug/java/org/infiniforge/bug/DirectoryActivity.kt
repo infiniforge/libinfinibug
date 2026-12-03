@@ -20,14 +20,17 @@ class DirectoryActivity:Activity() {
     override fun onActivityResult(request:Int,result:Int,data:Intent?) {
         super.onActivityResult(request,result,data)
         if(request!=903)return
+        var accepted=false
         if(result==RESULT_OK && data?.data!=null) {
             val result=runCatching {
                 require(data.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION!=0){"Folder did not grant write access"}
                 require(StorageAccess.persist(this,data)){"Folder did not grant persistent access; choose a destination when exporting"}
                 getSharedPreferences("infinibug",MODE_PRIVATE).edit().putString("destination",data.data.toString()).apply()
             }
+            accepted=result.isSuccess
             Toast.makeText(this,if(result.isSuccess)"Debug dump folder set" else result.exceptionOrNull()?.message,Toast.LENGTH_LONG).show()
         }
         finish()
+        Backend.directoryChosen(intent.getStringExtra("reportAfterSelection"),accepted)
     }
 }

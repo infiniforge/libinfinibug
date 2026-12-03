@@ -23,6 +23,14 @@ internal object Backend {
     val sources=ConcurrentHashMap<String,DiagnosticSource>()
     val executor=Executors.newCachedThreadPool {r->Thread(r,"InfiniBug").apply {isDaemon=true}}
     private val busy=AtomicBoolean()
+    private data class Pending(val activity:java.lang.ref.WeakReference<Activity>,val window:java.lang.ref.WeakReference<Window>,val text:String)
+    private val pendingDirectories=ConcurrentHashMap<String,Pending>()
+    fun directoryChosen(id:String?,accepted:Boolean) {
+        val pending=id?.let {pendingDirectories.remove(it)} ?: return
+        val activity=pending.activity.get() ?: return
+        val window=pending.window.get() ?: return
+        if(accepted && !activity.isFinishing && !activity.isDestroyed)window.decorView.post {report(activity,window,pending.text)}
+    }
     private val installed=AtomicBoolean()
     fun register(name:String,source:DiagnosticSource){require(name.length in 1..80);sources[name]=source}
     fun button(activity:Activity)=ImageButton(activity).apply {
@@ -38,7 +46,15 @@ internal object Backend {
         if(InfiniBug.enabled(activity))activity.startActivity(Intent(activity,DirectoryActivity::class.java))
     }
     fun report(activity:Activity,window:Window,extraText:String) {
-        if(!InfiniBug.enabled(activity)||!busy.compareAndSet(false,true))return
+        if(!InfiniBug.enabled(activity))return
+        if(Destinations.get(activity)==null) {
+            pendingDirectories.entries.removeAll {it.value.activity.get()==null}
+            val id=java.util.UUID.randomUUID().toString()
+            pendingDirectories[id]=Pending(java.lang.ref.WeakReference(activity),java.lang.ref.WeakReference(window),extraText)
+            activity.startActivity(Intent(activity,DirectoryActivity::class.java).putExtra("reportAfterSelection",id))
+            return
+        }
+        if(!busy.compareAndSet(false,true))return
         val button=activity.window.decorView.findViewWithTag<View>(BUTTON);button?.visibility=View.INVISIBLE
         Capture.window(window) {image,method ->
             button?.visibility=View.VISIBLE
