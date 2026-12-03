@@ -1,9 +1,0 @@
-[submodule "dependencies/libinfiniselect"]
-	path = dependencies/libinfiniselect
-	url = https://github.com/infiniforge/libinfiniselect.git
-[submodule "dependencies/libinfinicore"]
-	path = dependencies/libinfinicore
-	url = https://github.com/infiniforge/libinfinicore.git
-[submodule "dependencies/libinfinistream"]
-	path = dependencies/libinfinistream
-	url = https://github.com/infiniforge/libinfinistream.git

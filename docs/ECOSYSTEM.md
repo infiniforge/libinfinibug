@@ -6,13 +6,13 @@ InfiniForge is a set of independently buildable and released Android application
 
 ## Component inventory
 
-The inventory contains 11 applications (7 with standalone builds and 4 planned placeholders), 17 shared libraries, and 1 canonical asset repository.
+The inventory contains 12 applications (7 with standalone builds and 5 planned placeholders), 17 shared libraries, and 1 canonical asset repository.
 
 ### Applications
 
 #### [infinifolder](https://github.com/infiniforge/infinifolder)
 
-**State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.1.15`
+**State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.1.16`
 
 **Purpose:** Android file manager and advanced storage companion. Owns the complete file manager UI, browser views, breadcrumbs, directory navigation, gestures, menus and artwork. The existing FolderBrowserController is hosted by floating windows and cross-app embedded sessions; InfiniSelect is the public gateway. Composes libinfinicore, libinfinistore and libinfinivault for local/SAF, remote, archive and filesystem-image storage. Provides grant-aware Android document/selection integration, non-UI JSON listings and caller-scoped shortcut collections. Storage permissions and credentials remain in Folder. Companion apps use libinfiniselect for selection and library-owned SAF fallback when Folder is absent. Archive navigation validates recognized archive filenames through the real parser even when compression signatures are unavailable. Pinned Vault fixes native archive initialization and optional 7z timestamps; RAR/Zstandard Android instrumentation execution remains pending. The existing directory relay accepts selected archive file URIs directly and preserves link/read-error metadata for non-UI clients.
 
@@ -124,7 +124,7 @@ The inventory contains 11 applications (7 with standalone builds and 4 planned p
 
 #### [infiniplay](https://github.com/infiniforge/infiniplay)
 
-**State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.5.6`
+**State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.5.7`
 
 **Purpose:** Standalone Android emulator frontend running Libretro cores inside the application. Owns the game library, controller layouts and USB input, session lifecycle, source imports, firmware launch gates and per-game saves. Compiled core bundle covers selected systems through the SNES era including Sega add-ons and Neo Geo, plus GBA, Neo Geo Pocket/Color, WonderSwan/Color and bundled N64/PlayStation/PSP/DS/3DS profiles. PSP core data ships with the app; 3DS requires decrypted content and GLES 3.2. gpSP and melonDS remain import-only alternatives. Emulation remains in independently pinned third-party cores. Main UI embeds InfiniSelect with Recents/Favorites/Open, hamburger setup, automatic system dispatch and immediate View/Share launch. Shared .iflink collections live under internal storage/infini/play; native working copies and saves stay private. Declares no broad storage permissions: listings and shared collection writes go through the InfiniSelect/Folder relay; absent Folder, local app-private link collections and normal Android file selection remain available. Stereo-capable Virtual Boy, Master System and NES sessions use libinfinifx for a flat-default output-mode slider, anaglyph/parallel/cross-eye/Cardboard conversion and tilt viewing; app-owned generated source adapters expose shutter signals. Per-game touch light-gun selection supports Master System Light Phaser, NES Zapper, Genesis Menacer/Justifier and SNES Super Scope/Justifier with tap/drag aiming and core cursors. Auto is the default for unset per-game selections, reusing bundled core ROM detection plus known SNES identifiers; unknown games use controllers and explicit overrides remain authoritative. Manual gun support and the Auto workflow are user-confirmed; individual game/region coverage is not exhaustive. Version 0.5.0 bundles 25 source-built cores, adding Jaguar cartridges (Virtual Jaguar), 3DO (Opera with open-source opera-boot), Saturn (Beetle Saturn; user-selected region BIOS files) and CHIP-8/Super-CHIP/XO-CHIP profiles (JAXE). New profiles remain awaiting real-game/device validation; further CHIP dialects are roadmap entries. Master System exposes per-game Yamaha YM2413 FM Auto/On/Off options through the bundled core, applied at next launch; generated FM-tone synthesis tests pass, with game/device audio acceptance pending. Imports the first playable archive member in stable filename order with CUE/M3U companions through InfiniSelect directory/entry APIs, normalizes supported single-session Nero NRG CDs to BIN/CUE, and retains encoded CD tracks for native WAV/Vorbis playback or Sound-owned positional PCM views. Folder owns archive cataloging/decompression behind InfiniSelect; Play opens only selected entries. InfiniSelect-negotiated seekable sources feed positional NRG readers; source media remains read-only and local emulator paths remain private. Debug sharing is available during loading, after errors and from the library/pause menu; bounded reports include disc layouts, firmware hashes, source-access progress, memory/disk data and persistent core messages. Saturn/PCE CD disable full-disc RAM caching, and private short aliases adapt legacy core path limits. Play bounds active streamed-audio decoders; no complete PCM transcode occurs during import. A shared data-first CD queue covers Sega CD, PCE CD, Saturn, PlayStation and 3DO: accurate layouts precede launch, pending audio emits explicit temporary silence with a track notice, and a generic theme-ready activity indicator reports reads/materialization. Relative cached aliases and bounded in-place repair preserve relocated media and saves.
 
@@ -163,6 +163,20 @@ The inventory contains 11 applications (7 with standalone builds and 4 planned p
 **Optional/runtime integrations:** None recorded
 
 **Public API and architecture documentation:** [README.md](https://github.com/infiniforge/infiniskin/blob/main/README.md), [architecture.md](https://github.com/infiniforge/infiniskin/blob/main/docs/architecture.md), [framework.md](https://github.com/infiniforge/infiniskin/blob/main/docs/framework.md)
+
+#### [infinistep](https://github.com/infiniforge/infinistep)
+
+**State:** planned placeholder · **Build:** no build yet · **Versions:** no published release verified; not versioned yet
+
+**Purpose:** Gesture-invoked accessory interface with launchers and dock apps. Planned Window Maker / NeXTSTEP style interface shown while other applications run. Owns accessory interface and lifecycle; InfiniLaunch retains the Home role. Documentation scaffold only; gesture, window mechanism, permissions, dock capabilities and build remain undecided.
+
+**Pinned source dependency closure:** None declared
+
+**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+
+**Optional/runtime integrations:** None recorded
+
+**Public API and architecture documentation:** [README.md](https://github.com/infiniforge/infinistep/blob/main/README.md), [architecture.md](https://github.com/infiniforge/infinistep/blob/main/docs/architecture.md), [framework.md](https://github.com/infiniforge/infinistep/blob/main/docs/framework.md)
 
 ### Shared libraries
 

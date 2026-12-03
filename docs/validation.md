@@ -12,3 +12,9 @@ choose a directory through InfiniSelect, save JSON/log/PNG, restart and reuse a
 persistent grant, revoke access, retry, share the ZIP, and verify release has no
 button. Test with Folder installed and absent. Never infer on-device behavior
 or successful export from compilation alone. No real GitHub reports are posted.
+
+2026-12-03: bug-core tests, both Android AAR variants and both sample APK variants
+passed. scripts/check-variants.py confirmed reporter components/collectors are
+present in debug and absent in release, including no selector class or added
+INTERNET permission in the sample release. These are build/package checks;
+interactive screenshots, grants and saved files await device verification.
