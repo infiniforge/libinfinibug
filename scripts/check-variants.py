@@ -8,7 +8,7 @@ for variant,filename in [('debug','sample-debug.apk'),('release','sample-release
     with zipfile.ZipFile(apk) as archive:
         dex=b''.join(archive.read(name) for name in archive.namelist() if name.endswith('.dex'))
     manifest=subprocess.check_output(['aapt2','dump','xmltree',str(apk),'--file','AndroidManifest.xml'],text=True)
-    for name in ['ReportActivity','DirectoryActivity','BugInitializer']:
+    for name in ['ReportActivity','DirectoryActivity','BugInitializer','ReportFileProvider']:
         present=f'org.infiniforge.bug.{name}' in manifest
         assert present==(variant=='debug'),(variant,name,present)
     for name in ['Capture','Draft','Destinations']:

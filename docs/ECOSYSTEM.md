@@ -30,7 +30,7 @@ The inventory contains 12 applications (7 with standalone builds and 5 planned p
 
 **Purpose:** Standalone Android audio, video, and image player. Owns playback UI and lifecycle, queues, playlists, player settings, casting, and media presentation. Reusable decoding and playback APIs belong to shared libraries. File workflows remain available without Infinifolder through libinfiniselect, which owns the SAF fallback.
 
-**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicanvas](https://github.com/infiniforge/libinfinicanvas), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniscribe](https://github.com/infiniforge/libinfiniscribe), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinisound](https://github.com/infiniforge/libinfinisound), [libinfinistream](https://github.com/infiniforge/libinfinistream), [libinfiniui](https://github.com/infiniforge/libinfiniui), [libinfinivideo](https://github.com/infiniforge/libinfinivideo)
+**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicanvas](https://github.com/infiniforge/libinfinicanvas), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfinifx](https://github.com/infiniforge/libinfinifx), [libinfiniscribe](https://github.com/infiniforge/libinfiniscribe), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinisound](https://github.com/infiniforge/libinfinisound), [libinfinistream](https://github.com/infiniforge/libinfinistream), [libinfiniui](https://github.com/infiniforge/libinfiniui), [libinfinivideo](https://github.com/infiniforge/libinfinivideo)
 
 **Exact dependency pins:** [dependencies.lock.json](https://github.com/infiniforge/infinimedia/blob/main/dependencies.lock.json)
 
@@ -72,7 +72,7 @@ The inventory contains 12 applications (7 with standalone builds and 5 planned p
 
 **Purpose:** Planned Android image editor. Placeholder only; no application source or standalone build is present. Future editing workflows and app-owned state belong here.
 
-**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug)
+**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicanvas](https://github.com/infiniforge/libinfinicanvas), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinistream](https://github.com/infiniforge/libinfinistream)
 
 **Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
 
@@ -86,7 +86,7 @@ The inventory contains 12 applications (7 with standalone builds and 5 planned p
 
 **Purpose:** Standalone Android multitrack audio editor and parameter-based sound-design workspace inspired by Audacity. Owns multitrack waveform editing, compact toolbars and navigable tool dialogs, selection deletion, anchored workspace pinch zoom across tracks, explicit single-track edit controls, chosen-channel split/recombine and mono mixing, continuous playback with live mute/solo, immutable projects and history, recovery, versioned JSON synthesis profiles and SAF exports. Uses libinfinisound for portable decoding and PCM effects (polarity, peak/DC normalization, filters and gating), and libinfinisynth for synthesis. Infinifolder remains optional. Recording, plugin effects, spectral denoising, automation and complete Audacity parity remain planned.
 
-**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinisound](https://github.com/infiniforge/libinfinisound), [libinfinistream](https://github.com/infiniforge/libinfinistream), [libinfinisynth](https://github.com/infiniforge/libinfinisynth)
+**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinisound](https://github.com/infiniforge/libinfinisound), [libinfinistream](https://github.com/infiniforge/libinfinistream), [libinfinisynth](https://github.com/infiniforge/libinfinisynth)
 
 **Exact dependency pins:** [dependencies.lock.json](https://github.com/infiniforge/infiniwave/blob/main/dependencies.lock.json)
 
@@ -114,7 +114,7 @@ The inventory contains 12 applications (7 with standalone builds and 5 planned p
 
 **Purpose:** Planned Android application launcher. Placeholder only; no application source or standalone build is present. Future package discovery and launch functions belong here and must use public Android APIs.
 
-**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug)
+**Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinistream](https://github.com/infiniforge/libinfinistream)
 
 **Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
 
@@ -142,7 +142,7 @@ The inventory contains 12 applications (7 with standalone builds and 5 planned p
 
 **Purpose:** Standalone read-only Android 3D model and G-code viewer. Owns read-only model presentation, viewer controls, G-code playback clock, lifecycle and app preferences. Uses libinfiniselect for file selection, grant-aware reads and durable source resolution; shared mesh parsing and rendering belong to libinfinemesh. No editing, slicing or printer control.
 
-**Pinned source dependency closure:** [libinfinemesh](https://github.com/infiniforge/libinfinemesh), [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinistream](https://github.com/infiniforge/libinfinistream)
+**Pinned source dependency closure:** [libinfinemesh](https://github.com/infiniforge/libinfinemesh), [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinistream](https://github.com/infiniforge/libinfinistream)
 
 **Exact dependency pins:** [dependencies.lock.json](https://github.com/infiniforge/infinimesh/blob/main/dependencies.lock.json)
 
