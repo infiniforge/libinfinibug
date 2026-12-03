@@ -16,6 +16,10 @@ object InfiniBug {
     @JvmStatic @JvmOverloads fun report(activity: Activity, window: Window = activity.window, extraText: String = "") {
         if(enabled(activity)) Backend.report(activity,window,extraText)
     }
+    /** Caller supplies a writable document directory it already owns or has been granted. */
+    @JvmStatic fun setDirectory(context:Context,directory:android.net.Uri) {
+        if(enabled(context))Backend.setDirectory(context,directory)
+    }
     @JvmStatic fun chooseDirectory(activity: Activity) { if(enabled(activity)) Backend.chooseDirectory(activity) }
     @JvmStatic fun button(activity: Activity): ImageButton = Backend.button(activity)
     @JvmStatic fun register(name: String, source: DiagnosticSource) = Backend.register(name,source)

@@ -58,3 +58,11 @@ InfiniSelect obtains a document grant for the new exporter. Hosts implementing
 DebugExportObserver receive onDebugExportFinished after directory writes,
 including partial failures, so they can refresh an affected listing. This callback
 is best-effort while the originating Activity remains alive.
+
+A host with an already selected writable document directory can call
+InfiniBug.setDirectory(context, directoryUri), for example from a folder context
+menu. It records the same destination as the chooser, without another prompt.
+The caller must own or retain the appropriate grants; the method does not acquire
+permissions. Storage owners may supply their own stable document-provider URI.
+Canonical filesystem/network addresses must first be resolved to a document URI
+through their owning public provider/selector API. Release calls are no-ops.

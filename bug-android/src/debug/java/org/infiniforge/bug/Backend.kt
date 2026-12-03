@@ -34,6 +34,10 @@ internal object Backend {
         setOnClickListener {report(activity,activity.window,"")}
         setOnLongClickListener {chooseDirectory(activity);true}
     }
+    fun setDirectory(context:Context,directory:Uri) {
+        require(directory.scheme=="content" && !directory.authority.isNullOrEmpty()) {"Use a granted document directory"}
+        Destinations.set(context,directory.toString())
+    }
     fun chooseDirectory(activity:Activity) {
         if(InfiniBug.enabled(activity))activity.startActivity(Intent(activity,DirectoryActivity::class.java))
     }
