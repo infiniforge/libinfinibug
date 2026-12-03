@@ -3,6 +3,8 @@
 Pin this repository under the app’s own libraries directory and in its dependency
 lock. Declare `includeBuild("libraries/libinfinibug")` in settings.gradle.kts and
 `implementation("org.infiniforge.libinfinibug:bug-android:0.1.0")` in the app.
+Set `android.useAndroidX=true` in the host’s gradle.properties; debug sharing
+uses AndroidX Core. No Jetifier/support-library migration is required.
 Also declare the selector source in the flattened dependency closure. Before
 including builds, set `infini.dependencies` to that checkout’s libraries path.
 A compatible descendant of the library’s pinned selector revision may be used.
