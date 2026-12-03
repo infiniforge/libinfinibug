@@ -14,6 +14,9 @@ for variant,filename in [('debug','sample-debug.apk'),('release','sample-release
     for name in ['Capture','Draft','Destinations']:
         present=f'Lorg/infiniforge/bug/{name};'.encode() in dex
         assert present==(variant=='debug'),(variant,name,present)
+    if variant=='debug':
+        assert 'androidx.core.content.FileProvider' in manifest
+        assert '.existing.files' in manifest and '.infinibug.files' in manifest
     if variant=='release':
         assert b'Lio/github/gretchycat/infiniselect/StorageAccess;' not in dex
         assert 'android.permission.INTERNET' not in manifest

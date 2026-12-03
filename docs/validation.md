@@ -18,3 +18,8 @@ passed. scripts/check-variants.py confirmed reporter components/collectors are
 present in debug and absent in release, including no selector class or added
 INTERNET permission in the sample release. These are build/package checks;
 interactive screenshots, grants and saved files await device verification.
+
+The sample debug manifest also declares an ordinary host FileProvider. Its
+manifest/package check guards against the provider-name merger collision found
+in the IME integration. The library uses its own ReportFileProvider subclass
+and authority instead of overriding host authorities or path metadata.

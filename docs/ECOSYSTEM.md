@@ -6,7 +6,7 @@ InfiniForge is a set of independently buildable and released Android application
 
 ## Component inventory
 
-The inventory contains 12 applications (7 with standalone builds and 5 planned placeholders), 17 shared libraries, and 1 canonical asset repository.
+The inventory contains 12 applications (9 with standalone builds and 3 planned placeholders), 17 shared libraries, and 1 canonical asset repository.
 
 ### Applications
 
@@ -68,17 +68,17 @@ The inventory contains 12 applications (7 with standalone builds and 5 planned p
 
 #### [infinicanvas](https://github.com/infiniforge/infinicanvas)
 
-**State:** planned placeholder · **Build:** no build yet · **Versions:** no published release verified; not versioned yet
+**State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.7.0`
 
-**Purpose:** Planned Android image editor. Placeholder only; no application source or standalone build is present. Future editing workflows and app-owned state belong here.
+**Purpose:** Standalone Android image editor. Owns image editing UI, selections, crop/scale, layers, indexed palettes, animation projects, undo/recovery and format-aware saving through pinned Canvas and InfiniSelect APIs. Format fidelity and device checks remain documented in the application; this inventory does not establish complete format coverage.
 
 **Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicanvas](https://github.com/infiniforge/libinfinicanvas), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinistream](https://github.com/infiniforge/libinfinistream)
 
-**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+**Exact dependency pins:** [dependencies.lock.json](https://github.com/infiniforge/infinicanvas/blob/main/dependencies.lock.json)
 
 **Optional/runtime integrations:** None recorded
 
-**Public API and architecture documentation:** None published yet
+**Public API and architecture documentation:** [APPLICATION.md](https://github.com/infiniforge/infinicanvas/blob/main/docs/APPLICATION.md), [architecture.md](https://github.com/infiniforge/infinicanvas/blob/main/docs/architecture.md), [validation.md](https://github.com/infiniforge/infinicanvas/blob/main/docs/validation.md)
 
 #### [infiniwave](https://github.com/infiniforge/infiniwave)
 
@@ -110,17 +110,17 @@ The inventory contains 12 applications (7 with standalone builds and 5 planned p
 
 #### [infinilaunch](https://github.com/infiniforge/infinilaunch)
 
-**State:** planned placeholder · **Build:** no build yet · **Versions:** no published release verified; not versioned yet
+**State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.1.0`
 
-**Purpose:** Planned Android application launcher. Placeholder only; no application source or standalone build is present. Future package discovery and launch functions belong here and must use public Android APIs.
+**Purpose:** Android Home application with shared Programs directories and workspaces. Owns the Home entry point, workspace/widget layout and launch interactions. Uses InfiniFolder public provider contracts through InfiniSelect for Programs and dock directories; app and library builds remain independent. Wallpaper authoring and other unimplemented features remain planned as documented locally.
 
 **Pinned source dependency closure:** [libinfinibug](https://github.com/infiniforge/libinfinibug), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinistream](https://github.com/infiniforge/libinfinistream)
 
-**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+**Exact dependency pins:** [dependencies.lock.json](https://github.com/infiniforge/infinilaunch/blob/main/dependencies.lock.json)
 
 **Optional/runtime integrations:** None recorded
 
-**Public API and architecture documentation:** None published yet
+**Public API and architecture documentation:** [APPLICATION.md](https://github.com/infiniforge/infinilaunch/blob/main/docs/APPLICATION.md), [architecture.md](https://github.com/infiniforge/infinilaunch/blob/main/docs/architecture.md), [programs.md](https://github.com/infiniforge/infinilaunch/blob/main/docs/programs.md), [home.md](https://github.com/infiniforge/infinilaunch/blob/main/docs/home.md)
 
 #### [infiniplay](https://github.com/infiniforge/infiniplay)
 
