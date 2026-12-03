@@ -27,7 +27,6 @@ class ReportActivity:Activity() {
     private lateinit var share:Button
     private var working=false
     private var destination:Uri?=null
-    private val preferences by lazy {getSharedPreferences("infinibug",MODE_PRIVATE)}
     override fun onCreate(saved:Bundle?) {
         super.onCreate(saved)
         if(!InfiniBug.enabled(this)){finish();return}
@@ -77,7 +76,7 @@ class ReportActivity:Activity() {
         if(data.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION==0){status.text="Folder did not grant write access";return}
         destination=tree
         val retained=runCatching {StorageAccess.persist(this,data)}.getOrDefault(false)
-        preferences.edit().apply {if(retained)putString("destination",tree.toString()) else remove("destination")}.apply()
+        Destinations.set(this,if(retained)tree.toString() else null)
         refreshDestination()
         if(!retained)status.append("\nAccess lasts for this session; choose again next time.")
     }

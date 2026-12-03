@@ -26,3 +26,13 @@ credential store, GitHub API client or automatic network submission.
 InfiniFolder’s existing private stall/startup-recovery evidence and configured
 log-only crash export remain host logging responsibilities. libinfiniui’s DebugTools
 compatibility entry points delegate interactive debug actions to this library.
+
+An unset destination opens the chooser before collecting diagnostics. A framework
+ResultReceiver returns selection to the originating process, including emulator
+Activities running in a secondary process. The receiver holds weak window/activity
+references; canceled selections and destroyed callers do not capture or export.
+
+The selected destination is an atomically replaced app-private text file, read
+fresh by each host process. This avoids stale SharedPreferences caches when a
+secondary emulator process opens the chooser hosted in the main process.
+Document-backed legacy debug preferences remain a read-only migration fallback.

@@ -23,3 +23,6 @@ The sample debug manifest also declares an ordinary host FileProvider. Its
 manifest/package check guards against the provider-name merger collision found
 in the IME integration. The library uses its own ReportFileProvider subclass
 and authority instead of overriding host authorities or path metadata.
+
+Include a secondary-process Activity in first-directory-selection device checks
+(e.g. Play’s emulator process); selection must return to the original caller.

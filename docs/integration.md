@@ -36,7 +36,9 @@ with value `owner/repository`. This is report metadata, not a network destinatio
 Unknown hosts otherwise fall back to a sanitized package-name identifier.
 
 The chosen dump directory is stored per host UID. Persistent grants are retained
-by InfiniSelect when supported; otherwise the selection lasts for that session.
+by InfiniSelect. Initial setup and the long-press chooser require persistable write
+access. A prepared report can also change its destination to a one-time grant
+for that export.
 Folder absence uses InfiniSelect’s existing SAF fallback, never a picker written
 in this library or in the app. Files use unique names and never overwrite existing
 reports. JSON includes notes and metadata even when both attachments are excluded.
