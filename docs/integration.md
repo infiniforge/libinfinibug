@@ -1,0 +1,49 @@
+# Host integration
+
+Pin this repository under the app’s own libraries directory and in its dependency
+lock. Declare `includeBuild("libraries/libinfinibug")` in settings.gradle.kts and
+`implementation("org.infiniforge.libinfinibug:bug-android:0.1.0")` in the app.
+Also declare the selector source in the flattened dependency closure. Before
+including builds, set `infini.dependencies` to that checkout’s libraries path.
+A compatible descendant of the library’s pinned selector revision may be used.
+No sibling app or workspace output is required.
+
+Debug Activities receive the supplied button automatically. For explicit toolbar
+placement, add `InfiniBug.button(activity)` instead. Its tag prevents a duplicate
+automatic button. `InfiniBug.report(activity)` opens the same workflow from an
+existing menu. A dialog/overlay host can pass its own Window and extra state:
+
+```kotlin
+InfiniBug.report(activity, dialog.window ?: activity.window, "Current operation: copy")
+InfiniBug.register("Disc layout") { context -> collectDiscMetadata(context) }
+```
+
+Register callbacks once from app initialization. Callbacks run off the UI thread;
+do not access Views or retain Activities. Return text only, never media/firmware
+contents. Library collectors redact common credential and storage-location text.
+The user should preview reports before sharing: screenshots, filenames and notes
+can still contain personal information. The library cannot universally identify
+all secrets in arbitrary application data.
+
+`InfiniBug.enabled(context)` is false in release builds. Guard custom menu entries
+with it. `button` is hidden and other calls become no-ops in release variants.
+Do not add an unconditional report button yourself. Nonstandard build types must
+explicitly fall back to the matching debug/release variant in Gradle.
+
+Standard suite packages map to their originating project automatically. A new
+package declares application manifest metadata `org.infiniforge.bug.repository`
+with value `owner/repository`. This is report metadata, not a network destination.
+Unknown hosts otherwise fall back to a sanitized package-name identifier.
+
+The chosen dump directory is stored per host UID. Persistent grants are retained
+by InfiniSelect when supported; otherwise the selection lasts for that session.
+Folder absence uses InfiniSelect’s existing SAF fallback, never a picker written
+in this library or in the app. Files use unique names and never overwrite existing
+reports. JSON includes notes and metadata even when both attachments are excluded.
+Partial exports report their completed-file count; already saved files remain.
+Sharing grants temporary read access only to the selected ZIP in app-private cache.
+
+Tap the supplied bug button to prepare debug information. With no configured
+directory the directory chooser opens directly. Long-press the button to set or
+change the directory without creating a report. The composer retains optional
+notes and attachment choices before saving. No login prompt is involved.
