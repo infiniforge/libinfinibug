@@ -20,16 +20,23 @@ class DirectoryActivity:Activity() {
     override fun onActivityResult(request:Int,result:Int,data:Intent?) {
         super.onActivityResult(request,result,data)
         if(request!=903)return
-        var accepted=false
-        if(result==RESULT_OK && data?.data!=null) {
-            val result=runCatching {
-                require(data.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION!=0){"Folder did not grant write access"}
-                require(StorageAccess.persist(this,data)){"Folder did not grant persistent access; choose a destination when exporting"}
-                Destinations.set(this,data.data.toString())
+        if(result!=RESULT_OK || data?.data==null){complete(false);return}
+        setContentView(android.widget.TextView(this).apply {text="Checking debug folder access…";setPadding(24,24,24,24)})
+        Backend.executor.execute {
+            val checked=runCatching {
+                val directory=StorageAccess.readDirectoryResult(this,data,writable=true)
+                require(directory.retained){"Directory access is temporary; choose a destination when exporting"}
+                Destinations.set(this,directory.contentUri.toString())
             }
-            accepted=result.isSuccess
-            Toast.makeText(this,if(result.isSuccess)"Debug dump folder set" else result.exceptionOrNull()?.message,Toast.LENGTH_LONG).show()
+            checked.exceptionOrNull()?.let {android.util.Log.w("InfiniBug","Debug directory rejected: ${ReportText.redact(it.message)}")}
+            runOnUiThread {
+                if(isDestroyed || isFinishing)return@runOnUiThread
+                Toast.makeText(this,if(checked.isSuccess)"Debug dump folder set" else checked.exceptionOrNull()?.message,Toast.LENGTH_LONG).show()
+                complete(checked.isSuccess)
+            }
         }
+    }
+    private fun complete(accepted:Boolean) {
         finish()
         intent.getParcelableExtra<android.os.ResultReceiver>("reportAfterSelection")
             ?.send(if(accepted)RESULT_OK else RESULT_CANCELED,null)

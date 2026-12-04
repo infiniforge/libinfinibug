@@ -76,14 +76,23 @@ class ReportActivity:Activity() {
         super.onActivityResult(request,result,data)
         if(request!=903)return
         if(result!=RESULT_OK||data?.data==null){if(destination==null)finish();return}
-        val tree=data.data!!
-        if(data.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION==0){status.text="Folder did not grant write access";return}
-        destination=tree
-        val retained=runCatching {StorageAccess.persist(this,data)}.getOrDefault(false)
-        val remembered=runCatching {Destinations.set(this,if(retained)tree.toString() else null)}
-        refreshDestination()
-        if(remembered.isFailure)status.append("\nCould not remember this directory; it is available for this report only.")
-        if(!retained)status.append("\nAccess lasts for this session; choose again next time.")
+        setWorking(true);status.text="Checking debug folder access…"
+        Backend.executor.execute {
+            val checked=runCatching {StorageAccess.readDirectoryResult(this,data,writable=true)}
+            checked.exceptionOrNull()?.let {android.util.Log.w("InfiniBug","Debug directory rejected: ${ReportText.redact(it.message)}")}
+            val remembered=checked.getOrNull()?.let {selection ->
+                runCatching {Destinations.set(this,if(selection.retained)selection.contentUri.toString() else null)}
+            }
+            runOnUiThread {
+                if(isDestroyed || isFinishing)return@runOnUiThread
+                setWorking(false)
+                val selection=checked.getOrElse {status.text="Unable to use debug folder: ${ReportText.redact(it.message)}";return@runOnUiThread}
+                destination=selection.contentUri
+                refreshDestination()
+                if(remembered?.isFailure==true)status.append("\nCould not remember this directory; it is available for this report only.")
+                if(!selection.retained)status.append("\nAccess lasts for this session; choose again next time.")
+            }
+        }
     }
     private fun setWorking(value:Boolean){working=value;save.isEnabled=!value;choose.isEnabled=!value;share.isEnabled=!value}
     private fun artifacts():List<Pair<String,ByteArray>> {

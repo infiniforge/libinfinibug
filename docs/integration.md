@@ -8,6 +8,7 @@ uses AndroidX Core. No Jetifier/support-library migration is required.
 Also declare the selector source in the flattened dependency closure. Before
 including builds, set `infini.dependencies` to that checkout’s libraries path.
 A compatible descendant of the library’s pinned selector revision may be used.
+The directory-result API requires the pinned InfiniSelect 0.2.7 sources or newer.
 No sibling app or workspace output is required.
 
 Debug Activities receive the supplied button automatically. For explicit toolbar
@@ -37,9 +38,11 @@ package declares application manifest metadata `org.infiniforge.bug.repository`
 with value `owner/repository`. This is report metadata, not a network destination.
 Unknown hosts otherwise fall back to a sanitized package-name identifier.
 
-The chosen dump directory is stored per host UID. Persistent grants are retained
-by InfiniSelect. Initial setup and the long-press chooser require persistable write
-access. A prepared report can also change its destination to a one-time grant
+The chosen dump directory is stored per host UID. Directory result validation and grant retention belong to
+`StorageAccess.readDirectoryResult`, including actual held access, directory
+creation capabilities and same-UID provider ownership. Initial setup and the
+long-press chooser require durable write access; owning the provider is sufficient
+without an extra persistable URI grant. A prepared report can also change its destination to a one-time grant
 for that export.
 Folder absence uses InfiniSelect’s existing SAF fallback, never a picker written
 in this library or in the app. Files use unique names and never overwrite existing

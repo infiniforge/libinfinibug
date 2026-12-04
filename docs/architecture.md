@@ -36,3 +36,8 @@ The selected destination is an atomically replaced app-private text file, read
 fresh by each host process. This avoids stale SharedPreferences caches when a
 secondary emulator process opens the chooser hosted in the main process.
 Document-backed legacy debug preferences remain a read-only migration fallback.
+
+Directory results are validated by InfiniSelect rather than raw Intent flag checks
+in the reporter. The selector preserves writable requests, verifies actual held
+access and directory creation capabilities, and handles grant retention.
+Directory/provider checks run on the reporter worker so remote storage cannot block the UI thread.

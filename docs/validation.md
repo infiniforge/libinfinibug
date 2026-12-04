@@ -26,3 +26,15 @@ and authority instead of overriding host authorities or path metadata.
 
 Include a secondary-process Activity in first-directory-selection device checks
 (e.g. Play’s emulator process); selection must return to the original caller.
+
+2026-12-03 directory-access repair: the selector had dropped the writable option
+when decoding requests. The updated pin preserves it and the reporter now uses
+`StorageAccess.readDirectoryResult`, including directory creation capabilities,
+held permissions, same-UID ownership and durable grant retention. Provider checks
+run off the UI thread and rejected selections log a redacted reason.
+All three core tests, both library AARs and both sample APKs passed. The variant
+inspection again confirmed debug components/collectors present and release
+components/collectors/selector/added INTERNET absent. Selector's 30 JVM tests pass;
+its Android regression APK compiles but cannot run without a connected device.
+Actual first-selection return, persistent export and Folder-absent fallback remain
+device acceptance checks.

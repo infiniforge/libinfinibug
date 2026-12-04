@@ -9,7 +9,7 @@ android {
 }
 dependencies {
     debugImplementation(project(":bug-core"))
-    debugImplementation("io.github.gretchycat.libinfiniselect:select-android:0.2.6")
+    debugImplementation("io.github.gretchycat.libinfiniselect:select-android:0.2.7")
     debugImplementation("androidx.core:core:1.15.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
